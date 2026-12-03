@@ -14,6 +14,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 import java.sql.SQLException;
+import library.game_dao;
 import library.laporan_dao;
 import library.transaksi_dao;
 
@@ -28,6 +29,7 @@ public class page {
     private users penggunaAktif;   // null = belum ada yang login
     private final transaksi_dao tDao = new transaksi_dao();
     private final laporan_dao lDao = new laporan_dao();
+    private final game_dao gDao = new game_dao();
     
     
     
@@ -108,6 +110,8 @@ public class page {
                 muat_data_laporan();
             } else if (tujuan == dashboard_admin.Halaman.DASHBOARD) {
                 muat_data_dashboard();
+            } else if (tujuan == dashboard_admin.Halaman.KELOLA_GAME) {
+                muat_data_kelola_game();
             }
         }
     }
@@ -395,5 +399,16 @@ public class page {
         muat_data_statistik_penjualan();
         muat_data_transaksi_terbaru();
         muat_data_dashboard();
+    }
+    
+    
+    
+    private void muat_data_kelola_game() {
+        try {
+            da.tampilkanDaftarGame(gDao.ambilSemuaGame());
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(da, "GAGAL MEMUAT DATA GAME!\n" + ex.getMessage(), "KESALAHAN DATABASE!", JOptionPane.ERROR_MESSAGE);
+        }
     }
 }

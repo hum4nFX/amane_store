@@ -31,6 +31,11 @@ import model.pendapatan_game;
 import model.status_transaksi;
 import model.penjualan_harian;
 
+import javax.swing.JPanel;
+import java.awt.GridLayout;
+import model.game;
+import view.KartuGame;
+
 /**
  *
  * @author Lorem Ipsum25
@@ -215,6 +220,18 @@ public class dashboard_admin extends javax.swing.JFrame {
         
         
         
+        // Panel kosong dulu; diisi lewat tampilkanDaftarGame() dari controller
+        panelGridGame.setOpaque(false);
+        scrollKelolaGame.setOpaque(false);
+        scrollKelolaGame.getViewport().setOpaque(false);
+        scrollKelolaGame.setBorder(null);
+        scrollKelolaGame.getVerticalScrollBar().setUnitIncrement(16);
+
+        background.addResponsive(scrollKelolaGame, 330, 200, 1560, 770);
+        scrollKelolaGame.setVisible(false);
+        
+        
+        
         // ======================
         // TAMPILKAN HALAMAN AWAL
         // ======================
@@ -340,6 +357,11 @@ public class dashboard_admin extends javax.swing.JFrame {
         grafikPendapatanGame.setVisible(tampilLaporan);
         grafikStatus.setVisible(tampilLaporan);
         grafikTransaksiHarian.setVisible(tampilLaporan);
+        
+        
+        
+        boolean tampilKelolaGame = (halaman == Halaman.KELOLA_GAME);
+        scrollKelolaGame.setVisible(tampilKelolaGame);
         
         
         
@@ -531,6 +553,11 @@ public class dashboard_admin extends javax.swing.JFrame {
     
     
     
+    private final JPanel panelGridGame = new JPanel(new GridLayout(0, 5, 16, 16));
+    private final JScrollPane scrollKelolaGame = new JScrollPane(panelGridGame);
+    
+    
+    
     /**
      * Membuat model tabel.
      */
@@ -695,6 +722,17 @@ public class dashboard_admin extends javax.swing.JFrame {
     
     
     
+    public void tampilkanDaftarGame(java.util.List<game> daftarGame) {
+        panelGridGame.removeAll(); // bersihkan kartu lama sebelum diisi ulang
+        for (game satu : daftarGame) {
+            panelGridGame.add(new KartuGame(satu));
+        }
+        panelGridGame.revalidate();
+        panelGridGame.repaint();
+    }
+    
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -814,7 +852,6 @@ public class dashboard_admin extends javax.swing.JFrame {
     private final JLabel lblTotalTransaksi = new JLabel("0", javax.swing.SwingConstants.CENTER);
     private final JLabel lblTotalPendapatan = new JLabel("Rp 0", javax.swing.SwingConstants.CENTER);
     private final JLabel lblTotalPelanggan = new JLabel("Rp 0", javax.swing.SwingConstants.CENTER);
-    
     
     private final JLabel lblTransaksiHariIni = new JLabel("0", javax.swing.SwingConstants.CENTER);
     private final JLabel lblPendapatanHariIni = new JLabel("Rp 0", javax.swing.SwingConstants.CENTER);
