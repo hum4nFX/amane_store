@@ -63,7 +63,29 @@ public class page {
                 }
             });
         }
+        
+        
+        
+        da.get_btn_tambah_game().addActionListener(e -> tambah_game());
+        da.setAksiKartuGame(new view.AksiKartuGame() {
+            @Override
+            public void onEdit(model.game data) {
+                ubah_game(data);
+            }
+
+            @Override
+            public void onHapus(model.game data) {
+                hapus_game(data);
+            }
+        });
+        
+        
+        
+        da.get_btn_ubah_password().addActionListener(e -> ubah_password());
     }
+    
+    
+    
     private void cari_transaksi() {
         String kode = da.getFieldCariTransaksi().getText().trim();
         String tanggal = da.getFieldCariTanggal().getText().trim();
@@ -180,6 +202,10 @@ public class page {
         lg.setVisible(true);  // tampilkan login dulu
         da.tampilkan_halaman(dashboard_admin.Halaman.DASHBOARD);
         da.dispose();  // baru tutup dashboard
+        
+        
+        
+        
     }
     
     
@@ -409,6 +435,84 @@ public class page {
         } catch (SQLException ex) {
             ex.printStackTrace();
             JOptionPane.showMessageDialog(da, "GAGAL MEMUAT DATA GAME!\n" + ex.getMessage(), "KESALAHAN DATABASE!", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    
+    
+    private void tambah_game() {
+        model.game hasil = view.FormGameDialog.tampilkan(da, null);   // null = mode tambah
+        if (hasil == null) {
+            return;   // pengguna menekan Batal
+        }
+        try {
+            gDao.tambahGame(hasil.getNamaGame(), hasil.getDeveloper(), hasil.getDeskripsi(),
+                    hasil.getStsAktif(), hasil.getGambarUrl());
+            JOptionPane.showMessageDialog(da, "Game berhasil ditambahkan.", "Berhasil", JOptionPane.INFORMATION_MESSAGE);
+            muat_data_kelola_game();   // refresh grid
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(da, "Gagal menambah game:\n" + ex.getMessage(),
+                    "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    
+    
+    private void ubah_game(model.game dataLama) {
+        model.game hasil = view.FormGameDialog.tampilkan(da, dataLama);   // terisi otomatis
+        if (hasil == null) {
+            return;
+        }
+        try {
+            gDao.updateGame(dataLama.getIdGame(), hasil.getNamaGame(), hasil.getDeveloper(),
+                    hasil.getDeskripsi(), hasil.getStsAktif(), hasil.getGambarUrl());
+            JOptionPane.showMessageDialog(da, "Game berhasil diubah.", "Berhasil", JOptionPane.INFORMATION_MESSAGE);
+            muat_data_kelola_game();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(da, "Gagal mengubah game:\n" + ex.getMessage(),
+                    "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    
+    
+    private void hapus_game(model.game data) {
+        int pilihan = JOptionPane.showConfirmDialog(da,
+                "Yakin ingin menghapus \"" + data.getNamaGame() + "\"?",
+                "Konfirmasi Hapus", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+        if (pilihan != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            gDao.hapusGame(data.getIdGame());
+            JOptionPane.showMessageDialog(da, "Game berhasil dihapus.", "Berhasil", JOptionPane.INFORMATION_MESSAGE);
+            muat_data_kelola_game();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(da, ex.getMessage(), "Tidak Bisa Menghapus", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    
+    
+    private void ubah_password() {
+        String[] hasil = view.FormUbahPasswordDialog.tampilkan(da);
+        if (hasil == null) {
+            return;   // pengguna menekan Batal
+        }
+
+        String passwordLama = hasil[0];
+        String passwordBaru = hasil[1];
+
+        try {
+            dao.ubahPassword(penggunaAktif.getIdUser(), passwordLama, passwordBaru);
+            JOptionPane.showMessageDialog(da, "Password berhasil diubah.", "Berhasil", JOptionPane.INFORMATION_MESSAGE);
+        } catch (autentikasi_exception ex) {
+            JOptionPane.showMessageDialog(da, ex.getMessage(), "Gagal Mengubah Password", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

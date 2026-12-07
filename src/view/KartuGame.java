@@ -7,6 +7,7 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
@@ -15,6 +16,7 @@ import java.net.URL;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
@@ -23,12 +25,12 @@ import model.game;
 
 /**
  * Satu kartu untuk menampilkan ringkasan satu game di grid "Kelola Game".
- * Hanya menampilkan data (gambar, nama, jumlah paket, status) untuk
- * tahap awal ini; tombol edit/lihat/hapus menyusul di tahap berikutnya.
+ * lengkap dengan tombol Edit dan Hapus. Kartu ini tidak mengakses
+ * database sama sekali; ia hanya memanggil AksiKartuGame saat tombol
+ * diklik, dan controller (page.java) yang menindaklanjuti.
  */
 public class KartuGame extends JPanel {
-    private static final int LEBAR_GAMBAR = 230;
-    private static final int TINGGI_GAMBAR = 230;
+    private static final int SISI_GAMBAR = 180; // persegi: lebar = tinggi
     
     
     
@@ -39,8 +41,8 @@ public class KartuGame extends JPanel {
     
     
     
-    public KartuGame(game data) {
-        setLayout(new BorderLayout(0, 8));
+    public KartuGame(game data, AksiKartuGame aksi) {
+        setLayout(new BorderLayout(0, 6));
         setOpaque(true);
         setBackground(WARNA_LATAR);
         setBorder(new CompoundBorder(
@@ -49,11 +51,12 @@ public class KartuGame extends JPanel {
         ));
         add(buatLabelGambar(data), BorderLayout.NORTH);
         add(buatPanelInfo(data), BorderLayout.CENTER);
+        add(buatPanelTombol(data, aksi), BorderLayout.SOUTH);
     }
     private JLabel buatLabelGambar(game data) {
         JLabel lblGambar = new JLabel();
         lblGambar.setHorizontalAlignment(SwingConstants.CENTER);
-        lblGambar.setPreferredSize((new Dimension(LEBAR_GAMBAR, TINGGI_GAMBAR)));
+        lblGambar.setPreferredSize((new Dimension(SISI_GAMBAR, SISI_GAMBAR)));
         lblGambar.setOpaque(true);
         lblGambar.setBackground(new Color(25, 35, 60));
         
@@ -61,7 +64,6 @@ public class KartuGame extends JPanel {
         if (icon != null) {
             lblGambar.setIcon(icon);
         } else {
-            // Gambar tidak ditemukan: tampilkan placeholder teks, bukan dibiarkan kosong tanpa penjelasan atau melempar error.
             lblGambar.setText("GAMBAR TIDAK DITEMUKAN!");
             lblGambar.setForeground(Color.LIGHT_GRAY);
             lblGambar.setFont(new Font("SansSerif", Font.ITALIC, 12));
@@ -77,9 +79,9 @@ public class KartuGame extends JPanel {
         lblNama.setFont(new Font("SansSerif", Font.BOLD, 15));
         lblNama.setForeground(Color.WHITE);
         lblNama.setAlignmentX(CENTER_ALIGNMENT);
-        lblNama.setToolTipText(data.getNamaGame()); // untuk nama yang terlalu panjang
+        lblNama.setToolTipText(data.getNamaGame());
         
-        JLabel lblPaket = new JLabel(data.getJumlahPaket() + "PAKET TERSEDIA!");
+        JLabel lblPaket = new JLabel(data.getJumlahPaket() + " PAKET TERSEDIA!");
         lblPaket.setFont(new Font("SansSerif", Font.PLAIN, 12));
         lblPaket.setForeground(new Color(190, 210, 235));
         lblPaket.setAlignmentX(CENTER_ALIGNMENT);
@@ -100,12 +102,31 @@ public class KartuGame extends JPanel {
     
     
     
-    /**
-     * Memuat gambar game dari /image/game/, lalu mengubah ukurannya
-     * supaya seragam di semua kartu. Mengembalikan null (bukan melempar
-     * error) kalau file tidak ditemukan, supaya satu game dengan gambar
-     * bermasalah tidak menggagalkan seluruh grid.
-     */
+    private JPanel buatPanelTombol(game data, AksiKartuGame aksi) {
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 4));
+        panel.setOpaque(false);
+        
+        JButton btnEdit = new JButton("\u270F Edit");
+        btnEdit.setFocusPainted(false);
+        btnEdit.addActionListener(e -> {
+            if (aksi != null) {
+                aksi.onEdit(data);
+            }
+        });
+        JButton btnHapus = new JButton("\uD83D\uDDD1 Hapus");
+        btnHapus.setFocusPainted(false);
+        btnHapus.addActionListener(e -> {
+            if (aksi != null) {
+                aksi.onHapus(data);
+            }
+        });
+        panel.add(btnEdit);
+        panel.add(btnHapus);
+        return panel;
+    }
+    
+    
+    
     private ImageIcon muatGambar(String namaFile) {
         if (namaFile == null || namaFile.isBlank()) {
             return null;
@@ -119,10 +140,28 @@ public class KartuGame extends JPanel {
             if (asli == null) {
                 return null;
             }
-            Image diperkecil = asli.getScaledInstance(LEBAR_GAMBAR, TINGGI_GAMBAR, Image.SCALE_SMOOTH);
+            BufferedImage persegi = potongJadiPersegi(asli);
+            Image diperkecil = persegi.getScaledInstance(SISI_GAMBAR, SISI_GAMBAR, Image.SCALE_SMOOTH);
             return new ImageIcon(diperkecil);
         } catch (IOException ex) {
             return null;
         }
+    }
+    
+    
+    
+    /**
+     * Memotong bagian TENGAH gambar seluas sisi terpendeknya, supaya hasilnya persegi tanpa meregangkan proporsi aslinya.
+     * Gambar yang sudah persegi akan dikembalikan apa adanya (sisinya sama, jadi tidak ada yang dipotong).
+     */
+    private BufferedImage potongJadiPersegi(BufferedImage asli) {
+        int lebar = asli.getWidth();
+        int tinggi = asli.getHeight();
+        int sisi = Math.min(lebar, tinggi);
+        
+        int x = (lebar - sisi) / 2;
+        int y = (tinggi - sisi) / 2;
+        
+        return asli.getSubimage(x, y, sisi, sisi);
     }
 }

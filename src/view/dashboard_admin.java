@@ -35,6 +35,7 @@ import javax.swing.JPanel;
 import java.awt.GridLayout;
 import model.game;
 import view.KartuGame;
+import view.AksiKartuGame;
 
 /**
  *
@@ -232,6 +233,20 @@ public class dashboard_admin extends javax.swing.JFrame {
         
         
         
+        background.addResponsive(btnTambahGame, 1650, 125, 250, 35);
+        btnTambahGame.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 14));
+        btnTambahGame.setFocusPainted(false);
+        btnTambahGame.setVisible(false);
+        
+        
+        
+        background.addResponsive(btnUbahPassword, 350, 230, 220, 45);
+        btnUbahPassword.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 14));
+        btnUbahPassword.setFocusPainted(false);
+        btnUbahPassword.setVisible(false);
+        
+        
+        
         // ======================
         // TAMPILKAN HALAMAN AWAL
         // ======================
@@ -244,6 +259,10 @@ public class dashboard_admin extends javax.swing.JFrame {
         background.revalidate();
         background.repaint();
     }
+    
+    
+    
+    private final JButton btnUbahPassword = new JButton("Ubah Password");
     
     
     
@@ -301,6 +320,15 @@ public class dashboard_admin extends javax.swing.JFrame {
     }
     public JButton get_pengaturan_btn() {
         return pengaturan;
+    }
+    public void setAksiKartuGame(AksiKartuGame aksi) {
+        this.aksiKartuGame = aksi;
+    }
+    public JButton get_btn_tambah_game() {
+        return btnTambahGame;
+    }
+    public JButton get_btn_ubah_password() {
+        return btnUbahPassword;
     }
     
     
@@ -379,6 +407,15 @@ public class dashboard_admin extends javax.swing.JFrame {
         lblJudulTransaksiHariIni.setVisible(tampilDashboard);
         lblJudulPendapatanHariIni.setVisible(tampilDashboard);
         lblJudulPelangganHariIni.setVisible(tampilDashboard);
+        
+        
+        
+        btnTambahGame.setVisible(tampilKelolaGame);
+        
+        
+        
+        boolean tampilPengaturan = (halaman == Halaman.PENGATURAN);
+        btnUbahPassword.setVisible(tampilPengaturan);
     }
     
     
@@ -556,6 +593,9 @@ public class dashboard_admin extends javax.swing.JFrame {
     private final JPanel panelGridGame = new JPanel(new GridLayout(0, 5, 16, 16));
     private final JScrollPane scrollKelolaGame = new JScrollPane(panelGridGame);
     
+    private final JButton btnTambahGame = new JButton("(+) TAMBAH GAME");
+    private AksiKartuGame aksiKartuGame; // diisi dari page.java lewat setter
+    
     
     
     /**
@@ -725,7 +765,7 @@ public class dashboard_admin extends javax.swing.JFrame {
     public void tampilkanDaftarGame(java.util.List<game> daftarGame) {
         panelGridGame.removeAll(); // bersihkan kartu lama sebelum diisi ulang
         for (game satu : daftarGame) {
-            panelGridGame.add(new KartuGame(satu));
+            panelGridGame.add(new KartuGame(satu, aksiKartuGame));
         }
         panelGridGame.revalidate();
         panelGridGame.repaint();

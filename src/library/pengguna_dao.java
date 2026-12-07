@@ -67,4 +67,36 @@ public class pengguna_dao {
         throw new autentikasi_exception("Kesalahan database: " + e.getMessage(), e);
     }
     }
+    
+    
+    
+    // ============================================================
+    // TAMBAHKAN POTONGAN DI BAWAH INI KE DALAM library/pengguna_dao.java
+    // yang sudah ada. Jangan timpa seluruh file; login() yang sudah
+    // berjalan harus tetap ada.
+    // ============================================================
+    public void ubahPassword(long idUser, String passwordLama, String passwordBaru) throws autentikasi_exception {
+        String sql = "SELECT * FROM public.change_password(?, ?, ?)";
+        try (
+                Connection conn = KoneksiDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)
+                ) {
+            ps.setLong(1, idUser);
+            ps.setString(2, passwordLama);
+            ps.setString(3, passwordBaru);
+            try (
+                    ResultSet rs = ps.executeQuery()
+                    ) {
+                if (!rs.next()) {
+                    throw new autentikasi_exception("GAGAL MENGUBAH PASSWORD!");
+                }
+                if (!rs.getBoolean("success")) {
+                    throw new autentikasi_exception(rs.getString("message"));
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new autentikasi_exception("KESALAHAN DATABASE! " + e.getMessage(), e);
+        }
+    }
 }
