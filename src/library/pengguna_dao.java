@@ -99,4 +99,34 @@ public class pengguna_dao {
             throw new autentikasi_exception("KESALAHAN DATABASE! " + e.getMessage(), e);
         }
     }
+    
+    
+    
+    // ============================================================
+    // TAMBAHKAN POTONGAN DI BAWAH INI KE DALAM library/pengguna_dao.java
+    // yang sudah ada. Jangan timpa seluruh file.
+    // ============================================================
+    public void tambahAdmin(String nama, String email, String password) throws autentikasi_exception {
+        String sql = "SELECT * FROM public.tambah_admin(?, ?, ?)";
+
+        try (Connection conn = KoneksiDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, nama);
+            ps.setString(2, email);
+            ps.setString(3, password);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new autentikasi_exception("Gagal menambah admin.");
+                }
+                if (!rs.getBoolean("success")) {
+                    throw new autentikasi_exception(rs.getString("message"));
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new autentikasi_exception("Kesalahan database: " + e.getMessage(), e);
+        }
+    }
 }

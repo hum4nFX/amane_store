@@ -39,7 +39,7 @@ import view.AksiKartuGame;
 
 /**
  *
- * @author Lorem Ipsum25
+ * @author user7
  */
 public class dashboard_admin extends javax.swing.JFrame {
     /**
@@ -247,6 +247,13 @@ public class dashboard_admin extends javax.swing.JFrame {
         
         
         
+        background.addResponsive(btnTambahAdmin, 350, 290, 220, 45);
+        btnTambahAdmin.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 14));
+        btnTambahAdmin.setFocusPainted(false);
+        btnTambahAdmin.setVisible(false);
+        
+        
+        
         // ======================
         // TAMPILKAN HALAMAN AWAL
         // ======================
@@ -263,6 +270,10 @@ public class dashboard_admin extends javax.swing.JFrame {
     
     
     private final JButton btnUbahPassword = new JButton("Ubah Password");
+    
+    
+    
+    private final JButton btnTambahAdmin = new JButton("Tambah Admin");
     
     
     
@@ -329,6 +340,9 @@ public class dashboard_admin extends javax.swing.JFrame {
     }
     public JButton get_btn_ubah_password() {
         return btnUbahPassword;
+    }
+    public JButton get_btn_tambah_admin() {
+        return btnTambahAdmin;
     }
     
     
@@ -416,6 +430,8 @@ public class dashboard_admin extends javax.swing.JFrame {
         
         boolean tampilPengaturan = (halaman == Halaman.PENGATURAN);
         btnUbahPassword.setVisible(tampilPengaturan);
+        
+        btnTambahAdmin.setVisible(tampilPengaturan);
     }
     
     

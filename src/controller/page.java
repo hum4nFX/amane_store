@@ -82,6 +82,8 @@ public class page {
         
         
         da.get_btn_ubah_password().addActionListener(e -> ubah_password());
+        
+        da.get_btn_tambah_admin().addActionListener(e -> tambah_admin());
     }
     
     
@@ -513,6 +515,27 @@ public class page {
             JOptionPane.showMessageDialog(da, "Password berhasil diubah.", "Berhasil", JOptionPane.INFORMATION_MESSAGE);
         } catch (autentikasi_exception ex) {
             JOptionPane.showMessageDialog(da, ex.getMessage(), "Gagal Mengubah Password", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    
+    
+    private void tambah_admin() {
+        String[] hasil = view.FormTambahAdminDialog.tampilkan(da);
+        if (hasil == null) {
+            return;   // pengguna menekan Batal
+        }
+
+        String nama = hasil[0];
+        String email = hasil[1];
+        String password = hasil[2];
+
+        try {
+            dao.tambahAdmin(nama, email, password);
+            JOptionPane.showMessageDialog(da, "Admin \"" + nama + "\" berhasil ditambahkan.",
+                    "Berhasil", JOptionPane.INFORMATION_MESSAGE);
+        } catch (autentikasi_exception ex) {
+            JOptionPane.showMessageDialog(da, ex.getMessage(), "Gagal Menambah Admin", JOptionPane.ERROR_MESSAGE);
         }
     }
 }
