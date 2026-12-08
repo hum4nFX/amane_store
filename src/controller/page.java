@@ -86,6 +86,8 @@ public class page {
         da.get_btn_tambah_admin().addActionListener(e -> tambah_admin());
         
         da.get_btn_kelola_admin().addActionListener(e -> kelola_admin());
+        
+        da.get_btn_kelola_pengguna().addActionListener(e -> kelola_pengguna());
     }
     
     
@@ -141,6 +143,9 @@ public class page {
             }
         }
     }
+    
+    
+    
     private void muat_data_dashboard() {
         try {
             da.tampilkanRingkasanHariIni(lDao.ambilRingkasanHariIni());
@@ -184,11 +189,10 @@ public class page {
     
     // Saat tombol "Logout" pada dashboard diklik
     private class logout_btn_listener implements ActionListener {
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        proses_logout();
-    }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            proses_logout();
+        }
     }
     
     
@@ -206,35 +210,31 @@ public class page {
         lg.setVisible(true);  // tampilkan login dulu
         da.tampilkan_halaman(dashboard_admin.Halaman.DASHBOARD);
         da.dispose();  // baru tutup dashboard
-        
-        
-        
-        
     }
     
     
     
     // Saat tombol silang (X) pada halaman Daftar diklik
     private class daftar_close_btn_listener implements ActionListener {
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        kembali_ke_login();
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            kembali_ke_login();
+        }
     }
-    } 
     
     
     
     // Dari halaman login menuju halaman daftar
     private class daftar_btn_listener implements ActionListener {
         @Override
-    public void actionPerformed(ActionEvent e) {
-        df.getField_email().setText("");
-        df.getField_username().setText("");
-        df.getField_password().setText("");
-        df.getField_password2().setText("");
-        df.setVisible(true);  // tampilkan halaman Daftar dulu
-        lg.dispose();  // baru tutup halaman login
-    }
+        public void actionPerformed(ActionEvent e) {
+            df.getField_email().setText("");
+            df.getField_username().setText("");
+            df.getField_password().setText("");
+            df.getField_password2().setText("");
+            df.setVisible(true);  // tampilkan halaman Daftar dulu
+            lg.dispose();  // baru tutup halaman login
+        }
     }
     
     
@@ -263,7 +263,6 @@ public class page {
     
     // Saat tombol "Masuk" pada halaman login diklik
     private class login_klik_btn_listener implements ActionListener {
-
         @Override
         public void actionPerformed(ActionEvent e) {
             proses_login();
@@ -274,11 +273,10 @@ public class page {
     
     // Saat tombol silang (X) pada halaman login diklik
     private class login_close_btn_listener implements ActionListener {
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        kembali_ke_frontpage();
-    }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            kembali_ke_frontpage();
+        }
     }
     
     
@@ -321,11 +319,10 @@ public class page {
     
     // Saat tombol "Daftar" pada halaman Daftar diklik
     private class daftar_simpan_btn_listener implements ActionListener {
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        proses_daftar();
-    }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            proses_daftar();
+        }
     }
     
     
@@ -585,6 +582,50 @@ public class page {
         } catch (autentikasi_exception ex) {
             JOptionPane.showMessageDialog(dialogKelolaAdmin, ex.getMessage(),
                     "Tidak Bisa Mengubah Status", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    
+    
+    private view.FormKelolaPelangganDialog dialogKelolaPelanggan;
+    
+    
+    
+    private void kelola_pengguna() {
+        dialogKelolaPelanggan = new view.FormKelolaPelangganDialog(da, data -> hapus_pelanggan(data));
+        muat_daftar_pelanggan();
+        dialogKelolaPelanggan.setVisible(true);
+    }
+    
+    
+    
+    private void muat_daftar_pelanggan() {
+        try {
+            dialogKelolaPelanggan.setDaftarPelanggan(dao.ambilSemuaPelanggan());
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(da, "Gagal memuat daftar pelanggan:\n" + ex.getMessage(),
+                    "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    
+    
+    private void hapus_pelanggan(model.pelanggan_info data) {
+        int pilihan = JOptionPane.showConfirmDialog(dialogKelolaPelanggan,
+                "Yakin ingin MENGHAPUS PERMANEN akun \"" + data.getNama() + "\"?\n"
+                + "Tindakan ini tidak bisa dibatalkan.",
+                "Konfirmasi Hapus Permanen", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+        if (pilihan != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            dao.hapusPelanggan(data.getUserId());
+            muat_daftar_pelanggan();   // refresh daftar
+        } catch (autentikasi_exception ex) {
+            JOptionPane.showMessageDialog(dialogKelolaPelanggan, ex.getMessage(),
+                    "Tidak Bisa Menghapus", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

@@ -261,6 +261,13 @@ public class dashboard_admin extends javax.swing.JFrame {
         
         
         
+        background.addResponsive(btnKelolaPengguna, 350, 410, 220, 45);
+        btnKelolaPengguna.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 14));
+        btnKelolaPengguna.setFocusPainted(false);
+        btnKelolaPengguna.setVisible(false);
+        
+        
+        
         // ======================
         // TAMPILKAN HALAMAN AWAL
         // ======================
@@ -281,6 +288,8 @@ public class dashboard_admin extends javax.swing.JFrame {
     private final JButton btnTambahAdmin = new JButton("Tambah Admin");
     
     private final JButton btnKelolaAdmin = new JButton("Kelola Admin");
+    
+    private final JButton btnKelolaPengguna = new JButton("Kelola Pengguna");
     
     
     
@@ -350,6 +359,9 @@ public class dashboard_admin extends javax.swing.JFrame {
     }
     public JButton get_btn_tambah_admin() {
         return btnTambahAdmin;
+    }
+    public JButton get_btn_kelola_pengguna() {
+        return btnKelolaPengguna;
     }
     public JButton get_btn_kelola_admin() {
         return btnKelolaAdmin;
@@ -444,6 +456,8 @@ public class dashboard_admin extends javax.swing.JFrame {
         btnTambahAdmin.setVisible(tampilPengaturan);
         
         btnKelolaAdmin.setVisible(tampilPengaturan);
+        
+        btnKelolaPengguna.setVisible(tampilPengaturan);
     }
     
     

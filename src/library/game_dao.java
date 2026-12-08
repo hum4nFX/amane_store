@@ -152,9 +152,10 @@ public class game_dao {
                 throw new SQLException("GAME DENGAN ID " + idGame + " TIDAK DITEMUKAN!\n" + "*mungkin sudah dihapus admin lain");               
             }
         } catch (SQLException ex) {
-            // Kode "23503" = pelanggaran foreign key di PostgreSQL. Ini terjadi kalau game masih punya paket terdaftar
-            // (constraint paket_game_id_fkey ... ON DELETE RESTRICT).
-            if ("23503".equals(ex.getSQLState())) {
+            // ON DELETE RESTRICT (seperti pada paket_game_id_fkey) melempar
+            // kode "23001" (restrict_violation), BUKAN "23503" (foreign_key_violation
+            // biasa). Keduanya diperiksa sekalian untuk jaga-jaga.
+            if ("23001".equals(ex.getSQLState()) || "23503".equals(ex.getSQLState())) {
                 throw new SQLException(
                         "GAME INI TIDAK BISA DIHAPUS KARENA MASIH MEMILIKI PAKET TERDAFTAR!\n"
                         + "HAPUS ATAU PINDAHKAN DULU PAKET-PAKETNYA (ATAU NONAKTIFKAN GAME INI)!",

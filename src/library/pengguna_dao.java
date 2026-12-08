@@ -9,6 +9,7 @@ import model.users;
 import java.util.ArrayList;
 import java.util.List;
 import model.admin_info;
+import model.pelanggan_info;
 
 public class pengguna_dao {
 
@@ -74,11 +75,6 @@ public class pengguna_dao {
     
     
     
-    // ============================================================
-    // TAMBAHKAN POTONGAN DI BAWAH INI KE DALAM library/pengguna_dao.java
-    // yang sudah ada. Jangan timpa seluruh file; login() yang sudah
-    // berjalan harus tetap ada.
-    // ============================================================
     public void ubahPassword(long idUser, String passwordLama, String passwordBaru) throws autentikasi_exception {
         String sql = "SELECT * FROM public.change_password(?, ?, ?)";
         try (
@@ -106,10 +102,6 @@ public class pengguna_dao {
     
     
     
-    // ============================================================
-    // TAMBAHKAN POTONGAN DI BAWAH INI KE DALAM library/pengguna_dao.java
-    // yang sudah ada. Jangan timpa seluruh file.
-    // ============================================================
     public void tambahAdmin(String nama, String email, String password) throws autentikasi_exception {
         String sql = "SELECT * FROM public.tambah_admin(?, ?, ?)";
 
@@ -175,6 +167,58 @@ public class pengguna_dao {
                     throw new autentikasi_exception(rs.getString("message"));
                 }
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new autentikasi_exception("Kesalahan database: " + e.getMessage(), e);
+        }
+    }
+    
+    
+    
+    private static final String SQL_SEMUA_PELANGGAN =
+            "SELECT u.user_id, u.nama, u.email, u.sts_aktif, "
+            + "COUNT(t.id_transaksi) AS jumlah_transaksi "
+            + "FROM public.users u "
+            + "LEFT JOIN public.transaksi t ON t.id_user = u.user_id "
+            + "WHERE u.role = 'CUSTOMER' "
+            + "GROUP BY u.user_id, u.nama, u.email, u.sts_aktif "
+            + "ORDER BY u.nama";
+    
+    public List<pelanggan_info> ambilSemuaPelanggan() throws SQLException {
+        List<pelanggan_info> daftar = new ArrayList<pelanggan_info>();
+
+        try (Connection conn = KoneksiDB.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_SEMUA_PELANGGAN); ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                daftar.add(new pelanggan_info(
+                        rs.getLong("user_id"),
+                        rs.getString("nama"),
+                        rs.getString("email"),
+                        rs.getString("sts_aktif"),
+                        rs.getLong("jumlah_transaksi")
+                ));
+            }
+        }
+
+        return daftar;
+    }
+    
+    public void hapusPelanggan(long userId) throws autentikasi_exception {
+        String sql = "SELECT * FROM public.hapus_pengguna(?)";
+
+        try (Connection conn = KoneksiDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, userId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new autentikasi_exception("Gagal menghapus akun pelanggan.");
+                }
+                if (!rs.getBoolean("success")) {
+                    throw new autentikasi_exception(rs.getString("message"));
+                }
+            }
+
         } catch (SQLException e) {
             e.printStackTrace();
             throw new autentikasi_exception("Kesalahan database: " + e.getMessage(), e);
