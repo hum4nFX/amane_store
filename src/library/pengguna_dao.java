@@ -6,6 +6,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import model.users;
 
+import java.util.ArrayList;
+import java.util.List;
+import model.admin_info;
+
 public class pengguna_dao {
 
     public users login(String nama, String password) throws autentikasi_exception {
@@ -124,6 +128,53 @@ public class pengguna_dao {
                 }
             }
 
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new autentikasi_exception("Kesalahan database: " + e.getMessage(), e);
+        }
+    }
+    
+    
+    
+    public List<admin_info> ambilSemuaAdmin() throws SQLException {
+        String sql = "SELECT user_id, nama, email, sts_aktif FROM public.users "
+                + "WHERE role = 'ADMIN' ORDER BY nama";
+
+        List<admin_info> daftar = new ArrayList<admin_info>();
+
+        try (Connection conn = KoneksiDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                daftar.add(new admin_info(
+                        rs.getLong("user_id"),
+                        rs.getString("nama"),
+                        rs.getString("email"),
+                        rs.getString("sts_aktif")
+                ));
+            }
+        }
+        return daftar;
+    }
+    
+    
+    
+    public void ubahStatusAdmin(long userId, String statusBaru, long pelakuId) throws autentikasi_exception {
+        String sql = "SELECT * FROM public.set_status_admin(?, ?, ?)";
+
+        try (Connection conn = KoneksiDB.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setLong(1, userId);
+            ps.setString(2, statusBaru);
+            ps.setLong(3, pelakuId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new autentikasi_exception("Gagal mengubah status admin.");
+                }
+                if (!rs.getBoolean("success")) {
+                    throw new autentikasi_exception(rs.getString("message"));
+                }
+            }
         } catch (SQLException e) {
             e.printStackTrace();
             throw new autentikasi_exception("Kesalahan database: " + e.getMessage(), e);

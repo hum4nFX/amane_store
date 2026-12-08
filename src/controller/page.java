@@ -84,6 +84,8 @@ public class page {
         da.get_btn_ubah_password().addActionListener(e -> ubah_password());
         
         da.get_btn_tambah_admin().addActionListener(e -> tambah_admin());
+        
+        da.get_btn_kelola_admin().addActionListener(e -> kelola_admin());
     }
     
     
@@ -536,6 +538,53 @@ public class page {
                     "Berhasil", JOptionPane.INFORMATION_MESSAGE);
         } catch (autentikasi_exception ex) {
             JOptionPane.showMessageDialog(da, ex.getMessage(), "Gagal Menambah Admin", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    
+    
+    private view.FormKelolaAdminDialog dialogKelolaAdmin;
+    
+    
+    
+    private void kelola_admin() {
+        dialogKelolaAdmin = new view.FormKelolaAdminDialog(da, data -> ubah_status_admin(data));
+        muat_daftar_admin();
+        dialogKelolaAdmin.setVisible(true);   // modal, baris ini menunggu sampai dialog ditutup
+    }
+    
+    
+    
+    private void muat_daftar_admin() {
+        try {
+            dialogKelolaAdmin.setDaftarAdmin(dao.ambilSemuaAdmin());
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(da, "Gagal memuat daftar admin:\n" + ex.getMessage(),
+                    "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    
+    
+    private void ubah_status_admin(model.admin_info data) {
+        String statusBaru = data.isAktif() ? "INACTIVE" : "ACTIVE";
+        String aksiTeks = data.isAktif() ? "menonaktifkan" : "mengaktifkan";
+
+        int pilihan = JOptionPane.showConfirmDialog(dialogKelolaAdmin,
+                "Yakin ingin " + aksiTeks + " admin \"" + data.getNama() + "\"?",
+                "Konfirmasi", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+        if (pilihan != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            dao.ubahStatusAdmin(data.getUserId(), statusBaru, penggunaAktif.getIdUser());
+            muat_daftar_admin();   // refresh daftar supaya status & tombol ikut berubah
+        } catch (autentikasi_exception ex) {
+            JOptionPane.showMessageDialog(dialogKelolaAdmin, ex.getMessage(),
+                    "Tidak Bisa Mengubah Status", JOptionPane.ERROR_MESSAGE);
         }
     }
 }
