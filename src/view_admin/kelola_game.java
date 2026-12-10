@@ -79,6 +79,10 @@ public class kelola_game extends javax.swing.JFrame {
 
         revalidate();
         repaint();
+        
+        
+        
+        component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_kelolagame/kelola_game_admin.png");
     }
 
     // =====================================

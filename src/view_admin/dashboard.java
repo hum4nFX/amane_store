@@ -18,29 +18,43 @@ public class dashboard extends javax.swing.JFrame {
      */
     private component.DashboardContent isiDashboard;
     
+//    public dashboard() {
+//        initComponents();
+//        setExtendedState(JFrame.MAXIMIZED_BOTH);
+//
+//        isiDashboard = new component.DashboardContent();
+//
+//        getContentPane().add(
+//                isiDashboard,
+//                new org.netbeans.lib.awtextra.AbsoluteConstraints(
+//                        350, 220, 1525, 725
+//                )
+//        );
+//
+//        // Layering: dashboard content di atas background,
+//        // tombol navigasi tetap di atas konten.
+//        getContentPane().setComponentZOrder(isiDashboard, 0);
+//        getContentPane().setComponentZOrder(jButtonLogout, 1);
+//        getContentPane().setComponentZOrder(jButton1, 2);
+//        getContentPane().setComponentZOrder(jButtonTransaksi, 3);
+//        getContentPane().setComponentZOrder(jButtonLaporan, 4);
+//        getContentPane().setComponentZOrder(jLabel1, 5);
+//
+//        // Muat data pertama kali dashboard dibuat.
+//        refreshDashboard();
+//        
+//        
+//        
+//        component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_dashboard/dashboard_admin.png");
+//    }
     public dashboard() {
         initComponents();
-        setExtendedState(JFrame.MAXIMIZED_BOTH);
+        component.ResponsiveImagePanel background = component.ResponsifikasiHelper.terapkan(
+                        this, jLabel1, "/image_dashboard/dashboard_admin.png");
 
         isiDashboard = new component.DashboardContent();
+        background.addResponsive(isiDashboard, 350, 220, 1525, 725);
 
-        getContentPane().add(
-                isiDashboard,
-                new org.netbeans.lib.awtextra.AbsoluteConstraints(
-                        350, 220, 1525, 725
-                )
-        );
-
-        // Layering: dashboard content di atas background,
-        // tombol navigasi tetap di atas konten.
-        getContentPane().setComponentZOrder(isiDashboard, 0);
-        getContentPane().setComponentZOrder(jButtonLogout, 1);
-        getContentPane().setComponentZOrder(jButton1, 2);
-        getContentPane().setComponentZOrder(jButtonTransaksi, 3);
-        getContentPane().setComponentZOrder(jButtonLaporan, 4);
-        getContentPane().setComponentZOrder(jLabel1, 5);
-
-        // Muat data pertama kali dashboard dibuat.
         refreshDashboard();
     }
 
@@ -163,5 +177,4 @@ public class dashboard extends javax.swing.JFrame {
     private javax.swing.JButton jButtonTransaksi;
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
-
 }

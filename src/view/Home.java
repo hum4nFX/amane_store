@@ -50,7 +50,10 @@ public class Home extends javax.swing.JFrame {
                 rotations,
                 3000
         );
-
+        
+        
+        
+        component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_customer_home/image_customer_home.png");
     }
 
     @Override

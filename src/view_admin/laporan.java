@@ -25,6 +25,10 @@ public class laporan extends javax.swing.JFrame {
         getContentPane().setComponentZOrder(jButtonTransaksi, 2);
         getContentPane().setComponentZOrder(jDashboardButton, 3);
         getContentPane().setComponentZOrder(jLabel1, 4);
+        
+        
+        
+        component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_laporan/laporan_admin.png");
     }
 
     public javax.swing.JButton KGget_topup_btn() {

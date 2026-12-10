@@ -420,15 +420,51 @@ public class DashboardContent extends JPanel {
             g.dispose();
         }
     }
-
+    
+    
+    
     private JPanel createPanel(int x, int y, int w, int h) {
-        JPanel panel = new JPanel(null);
+        JPanel panel = new JPanel(null) {
+            @Override
+            public void doLayout() {
+                skalakanAnak(this, w, h);
+            }
+        };
         panel.setBounds(x, y, w, h);
         panel.setBackground(PANEL);
         panel.setBorder(new LineBorder(BLUE, 2));
         return panel;
     }
-
+    private static void skalakanAnak(java.awt.Container induk, int desainLebar, int desainTinggi) {
+        if (induk.getWidth() <= 0 || induk.getHeight() <= 0) {
+            return;
+        }
+        double skalaX = induk.getWidth() / (double) desainLebar;
+        double skalaY = induk.getHeight() / (double) desainTinggi;
+        for (java.awt.Component anak : induk.getComponents()) {
+            if (!(anak instanceof javax.swing.JComponent)) {
+                continue;
+            }
+            javax.swing.JComponent komponen = (javax.swing.JComponent) anak;
+            java.awt.Rectangle asal = (java.awt.Rectangle) komponen.getClientProperty("asal");
+            if (asal == null) {
+                asal = komponen.getBounds();
+                komponen.putClientProperty("asal", asal);
+            }
+            komponen.setBounds(
+                    (int) Math.round(asal.x * skalaX),
+                    (int) Math.round(asal.y * skalaY),
+                    Math.max(1, (int) Math.round(asal.width * skalaX)),
+                    Math.max(1, (int) Math.round(asal.height * skalaY)));
+        }
+    }
+    @Override
+    public void doLayout() {
+        skalakanAnak(this, CONTENT_WIDTH, CONTENT_HEIGHT);
+    }
+    
+    
+    
     private JLabel createTitle(String text) {
         JLabel label = new JLabel(text);
         label.setForeground(WHITE);

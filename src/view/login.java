@@ -93,6 +93,11 @@ public class login extends javax.swing.JFrame {
 
         // SHOW / HIDE PASSWORD
         setupPasswordToggle(jToggleButton1, field_password, "Password");
+        
+        
+        
+        component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_login/login_admin.png");
+        
     }
 
     private void setupPasswordToggle(
@@ -287,7 +292,7 @@ public class login extends javax.swing.JFrame {
             }
         });
     }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPasswordField field_password;
     private javax.swing.JTextField field_username;

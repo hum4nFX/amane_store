@@ -177,6 +177,10 @@ public class register extends javax.swing.JFrame {
                 field_confirm_password,
                 "Confirm Password"
         );
+        
+        
+        
+        component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_register/register_admin.png");
     }
 
     private void setupPasswordToggle(

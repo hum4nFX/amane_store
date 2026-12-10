@@ -26,28 +26,36 @@ public class transaksi extends javax.swing.JFrame {
         getContentPane().setComponentZOrder(jDashboardButton, 2);
         getContentPane().setComponentZOrder(jButtonLaporan, 3);
         getContentPane().setComponentZOrder(jLabel1, 4);
+        
+        
+        
+        background = component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_transaksi/transaksi_admin.png");
     }
-
+    
+    
+    
+    private component.ResponsiveImagePanel background;
+    
+    
+    
     public javax.swing.JButton KGget_topup_btn() {
         return jButtonKelolagame;
     }
-
     public javax.swing.JButton getLogoutButton() {
         return jButtonLogout;
     }
-
     public javax.swing.JButton getDashboardButton() {
         return jDashboardButton;
     }
-
     public javax.swing.JButton getKelolaGameButton() {
         return jButtonKelolagame;
     }
-
     public javax.swing.JButton getLaporanButton() {
         return jButtonLaporan;
     }
-
+    
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -113,22 +121,7 @@ public class transaksi extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonLogoutActionPerformed
 
     public void setTransactionContent(JPanel panel) {
-
-        getContentPane().add(
-                panel,
-                new org.netbeans.lib.awtextra.AbsoluteConstraints(
-                        340, 210, 1537, 750
-                )
-        );
-
-        // Urutan layer: tombol sidebar paling depan,
-        // panel transaksi di atas background.
-        getContentPane().setComponentZOrder(jButtonLogout, 0);
-        getContentPane().setComponentZOrder(jButtonKelolagame, 1);
-        getContentPane().setComponentZOrder(jDashboardButton, 2);
-        getContentPane().setComponentZOrder(panel, 3);
-        getContentPane().setComponentZOrder(jLabel1, 4);
-
+        background.addResponsive(panel, 340, 210, 1537, 750);
         revalidate();
         repaint();
     }
@@ -174,7 +167,9 @@ public class transaksi extends javax.swing.JFrame {
         //</editor-fold>
         //</editor-fold>
         //</editor-fold>
-
+        
+        
+        
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
