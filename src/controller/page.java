@@ -407,6 +407,7 @@ public class page {
     
     private void tampilkanLaporan() {
         sembunyikanSemuaHalaman();
+        lp.muatPendapatanGame();
         lp.setVisible(true);
         lp.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }

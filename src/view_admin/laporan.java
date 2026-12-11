@@ -18,21 +18,21 @@ public class laporan extends javax.swing.JFrame {
      */
     public laporan() {
         initComponents();
-        setExtendedState(JFrame.MAXIMIZED_BOTH);
-
-        getContentPane().setComponentZOrder(jButtonLogout, 0);
-        getContentPane().setComponentZOrder(jButton1, 1);
-        getContentPane().setComponentZOrder(jButtonTransaksi, 2);
-        getContentPane().setComponentZOrder(jDashboardButton, 3);
-        getContentPane().setComponentZOrder(jLabel1, 4);
-        
-        
-        
+        // Tombol Pengaturan (tetap dipertahankan)
         jButtonPengaturan.setContentAreaFilled(false);
         jButtonPengaturan.setBorderPainted(false);
         jButtonPengaturan.setFocusPainted(false);
-        getContentPane().add(jButtonPengaturan, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 440, 250, 70));
-        component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_laporan/laporan_admin.png");
+        getContentPane().add(jButtonPengaturan,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 440, 250, 70));
+
+        // Helper responsif (simpan hasilnya ke variabel)
+        component.ResponsiveImagePanel background
+                = component.ResponsifikasiHelper.terapkan(
+                        this, jLabel1, "/image_laporan/laporan_admin.png");
+
+        // Tambahkan panel Pendapatan per Game
+        background.addResponsive(isiPendapatan, 368, 500, 760, 500);
+        muatPendapatanGame();
     }
     
     
@@ -187,8 +187,19 @@ public class laporan extends javax.swing.JFrame {
     
     
     private final javax.swing.JButton jButtonPengaturan = new javax.swing.JButton();
-
-
-
-
+    
+    
+    
+    private final component.PendapatanGamePanel isiPendapatan = new component.PendapatanGamePanel();
+    private final skema.transaksi.LaporanDAO laporanDao = new skema.transaksi.LaporanDAO();
+    
+    
+    
+    public void muatPendapatanGame() {
+        try {
+            isiPendapatan.tampilkan(laporanDao.getPendapatanPerGame());
+        } catch (java.sql.SQLException ex) {
+            isiPendapatan.tampilkan(java.util.List.of());
+        }
+    }
 }
