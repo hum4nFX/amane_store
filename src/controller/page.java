@@ -82,6 +82,15 @@ public class page {
         
         
         // ======================================
+        // LOGIN -> FRONT PAGE
+        // ======================================
+        lg.getBackToFrontPageButton().addActionListener(e -> {
+            tampilkanFrontpage();
+        });
+        
+        
+        
+        // ======================================
         // FRONT PAGE -> LOGIN CUSTOMER
         // ======================================
         fp.get_btn_loginCustomer().addActionListener(e -> {
@@ -196,6 +205,13 @@ public class page {
         kg.setVisible(false);
         tr.setVisible(false);
         lc.setVisible(false);   // tambahkan ini
+        
+        
+        
+        // LOGIN CUSTOMER -> FRONT PAGE
+        lc.getBackToFrontPageButton().addActionListener(e -> {
+            tampilkanFrontpage();
+        });
     }
     
     
@@ -207,6 +223,7 @@ public class page {
 
         fp.setVisible(false);
         lg.setVisible(false);
+        lc.setVisible(false);
 
         da.setVisible(false);
         kg.setVisible(false);
@@ -217,9 +234,7 @@ public class page {
         lp.setVisible(false);
         pg.setVisible(false);
     }
-
     private void tampilkanDashboard() {
-
         sembunyikanSemuaHalaman();
 
         // Ambil data terbaru setiap dashboard dibuka
@@ -228,23 +243,30 @@ public class page {
         da.setVisible(true);
         da.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
-
     private void tampilkanKelolaGame() {
-
         sembunyikanSemuaHalaman();
 
         kg.setVisible(true);
         kg.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
+    private void tampilkanFrontpage() {
+        // Sembunyikan semua halaman
+        sembunyikanSemuaHalaman();
 
+        // Tampilkan kembali Frontpage
+        fp.setVisible(true);
+        fp.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        fp.toFront();
+    }
     private void tampilkanTransaksi() {
-
         sembunyikanSemuaHalaman();
 
         tr.setVisible(true);
         tr.setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
-
+    
+    
+    
     // ==========================================
     // LOGIN
     // ==========================================
