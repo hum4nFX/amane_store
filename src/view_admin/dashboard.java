@@ -49,33 +49,34 @@ public class dashboard extends javax.swing.JFrame {
 //    }
     public dashboard() {
         initComponents();
-        component.ResponsiveImagePanel background = component.ResponsifikasiHelper.terapkan(
-                        this, jLabel1, "/image_dashboard/dashboard_admin.png");
+        component.ResponsiveImagePanel background =
+                component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_dashboard/dashboard_admin.png");
 
         isiDashboard = new component.DashboardContent();
         background.addResponsive(isiDashboard, 350, 220, 1525, 725);
 
         refreshDashboard();
     }
-
+    
+    
+    
     public void refreshDashboard() {
         if (isiDashboard != null) {
             isiDashboard.refreshDashboard();
         }
     }
-
+    
+    
+    
     public javax.swing.JButton KGget_topup_btn() {
         return jButton1;
     }
-
     public javax.swing.JButton getLogoutButton() {
         return jButtonLogout;
     }
-
     public javax.swing.JButton getTransaksiButton() {
         return jButtonTransaksi;
     }
-
     public javax.swing.JButton getLaporanButton() {
         return jButtonLaporan;
     }

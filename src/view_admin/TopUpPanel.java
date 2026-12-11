@@ -81,7 +81,7 @@ public class TopUpPanel extends javax.swing.JPanel {
         c.gridx = 2; c.weightx = 0.2;
         toolbarPanel.add(cbFilterStatus, c);
 
-        JButton btnTambah = neonButton("＋ Tambah Data", YELLOW, YELLOW);
+        JButton btnTambah = neonButton("+  Tambah Data", YELLOW, YELLOW);
         c.gridx = 3; c.weightx = 0;
         c.insets = new Insets(0, 0, 0, 0);
         toolbarPanel.add(btnTambah, c);
@@ -132,7 +132,8 @@ public class TopUpPanel extends javax.swing.JPanel {
         footer.setOpaque(false);
         lblInfo.setForeground(MUTED);
         footer.add(lblInfo, BorderLayout.WEST);
-        JButton refresh = neonButton("⟳ Refresh", BLUE, WHITE);
+        JButton refresh = neonButton("\u21BB Refresh", BLUE, WHITE);
+        refresh.setFont(new Font("Segoe UI Symbol", Font.BOLD, 16));
         footer.add(refresh, BorderLayout.EAST);
         add(footer, BorderLayout.SOUTH);
 
@@ -198,13 +199,14 @@ public class TopUpPanel extends javax.swing.JPanel {
     public void tampilForm(Barang old, List<Game> games, PenyimpanBarang penyimpan) {
         JDialog d = new JDialog((Frame) SwingUtilities.getWindowAncestor(this), old == null ? "Tambah Produk Top Up" : "Edit Produk Top Up", true);
         d.setSize(540, 570);
-        d.setLocationRelativeTo(this);
+        d.setLocationRelativeTo(indukDialog());
         d.setResizable(false);
         JPanel root = new JPanel(new BorderLayout(12, 12));
         root.setBackground(BG);
         root.setBorder(new CompoundBorder(new LineBorder(YELLOW, 2), new EmptyBorder(22, 24, 22, 24)));
-        JLabel title = new JLabel(old == null ? "＋  TAMBAH PRODUK TOP UP" : "✎  EDIT PRODUK TOP UP");
-        title.setForeground(YELLOW); title.setFont(new Font("Segoe UI", Font.BOLD, 19));
+        JLabel title = new JLabel(old == null ? "+  TAMBAH PRODUK TOP UP" : "✎  EDIT PRODUK TOP UP");
+        title.setForeground(YELLOW);
+        title.setFont(new Font("Segoe UI Symbol", Font.BOLD, 19));
         root.add(title, BorderLayout.NORTH);
 
         JPanel form = new JPanel(new GridBagLayout()); form.setOpaque(false);
@@ -229,7 +231,7 @@ public class TopUpPanel extends javax.swing.JPanel {
         root.add(form, BorderLayout.CENTER);
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT)); buttons.setOpaque(false);
-        JButton cancel = neonButton("Batal", BLUE, WHITE); JButton save = neonButton("Simpan", YELLOW, BG);
+        JButton cancel = neonButton("Batal", BLUE, WHITE); JButton save = neonButton("Simpan", YELLOW, WHITE);
         buttons.add(cancel); buttons.add(save); root.add(buttons, BorderLayout.SOUTH);
         cancel.addActionListener(e -> d.dispose());
         save.addActionListener(e -> {
@@ -253,28 +255,49 @@ public class TopUpPanel extends javax.swing.JPanel {
     }
 
     public void tampilDetail(Barang p) {
-        String info = "ID Barang : " + p.getIdBarang() + "\nGame : " + p.getNamaGame() + "\nNama Produk : " + p.getNamaBarang() +
-                "\nNominal : " + p.getNominal() + "\nHarga : " + rupiah(p.getHarga()) + "\nStatus : " + p.getStatus() +
-                "\nSKU : " + (p.getSku().isEmpty()?"-":p.getSku()) + "\nProvider SKU : " + (p.getProviderSku().isEmpty()?"-":p.getProviderSku()) + "\nMetode : " + p.getDelivery();
+        String info =
+                "ID Barang : "
+                + p.getIdBarang()
+                + "\nGame : "
+                + p.getNamaGame()
+                + "\nNama Produk : "
+                + p.getNamaBarang()
+                + "\nNominal : "
+                + p.getNominal()
+                + "\nHarga : "
+                + rupiah(p.getHarga())
+                + "\nStatus : "
+                + p.getStatus()
+                + "\nSKU : "
+                + (p.getSku().isEmpty()?"-":p.getSku())
+                + "\nProvider SKU : "
+                + (p.getProviderSku().isEmpty()?"-":p.getProviderSku())
+                + "\nMetode : "
+                + p.getDelivery();
         JTextArea area = new JTextArea(info); area.setEditable(false); area.setOpaque(false); area.setForeground(WHITE);
         area.setFont(new Font("Segoe UI", Font.PLAIN, 15)); area.setBorder(new EmptyBorder(12,12,12,12));
-        JOptionPane.showMessageDialog(this, area, "Detail Produk Top Up", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(indukDialog(), area, "Detail Produk Top Up", JOptionPane.INFORMATION_MESSAGE);
     }
 
     // Dialog konfirmasi hapus. Penghapusan data dilakukan oleh BarangController.
     public boolean konfirmasiHapus(Barang p) {
-        int confirm = JOptionPane.showConfirmDialog(this, "Hapus produk '" + p.getNamaBarang() + "'?", "Konfirmasi Hapus", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        int confirm = JOptionPane.showConfirmDialog(
+                indukDialog(),
+                "Hapus produk '" + p.getNamaBarang() + "'?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
         return confirm == JOptionPane.YES_OPTION;
     }
 
     private class ActionRenderer extends JPanel implements TableCellRenderer {
-        private final JButton view = smallButton("◉", BLUE), edit = smallButton("✎", YELLOW), del = smallButton("▣", RED);
+        private final JButton view = smallButton("\u25C9", BLUE), edit = smallButton("\u270E", YELLOW), del = smallButton("\u25A3", RED);
         ActionRenderer() { setOpaque(false); setLayout(new FlowLayout(FlowLayout.CENTER, 6, 6)); add(view); add(edit); add(del); }
         public Component getTableCellRendererComponent(JTable t, Object v, boolean s, boolean f, int r, int c) { return this; }
     }
     private class ActionEditor extends AbstractCellEditor implements TableCellEditor {
         private final JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 6));
-        private final JButton view = smallButton("◉", BLUE), edit = smallButton("✎", YELLOW), del = smallButton("▣", RED);
+        private final JButton view = smallButton("\u25C9", BLUE), edit = smallButton("\u270E", YELLOW), del = smallButton("\u25A3", RED);
         private Barang current;
         ActionEditor() {
             panel.setOpaque(false); panel.add(view); panel.add(edit); panel.add(del);
@@ -319,7 +342,7 @@ public class TopUpPanel extends javax.swing.JPanel {
     }
     private static JButton smallButton(String text, Color color) {
         JButton b = new JButton(text); b.setForeground(color); b.setBackground(new Color(2, 28, 60));
-        b.setFont(new Font("Segoe UI", Font.BOLD, 17)); b.setFocusPainted(false);
+        b.setFont(new Font("Segoe UI Symbol", Font.BOLD, 17)); b.setFocusPainted(false);
         b.setBorder(new LineBorder(color, 2)); b.setPreferredSize(new Dimension(42, 34));
         b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); return b;
     }
@@ -351,4 +374,10 @@ public class TopUpPanel extends javax.swing.JPanel {
         });
     }
     
+    
+    
+    private java.awt.Component indukDialog() {
+        java.awt.Window jendela = SwingUtilities.getWindowAncestor(this);
+        return jendela != null ? jendela : this;
+    }
 }

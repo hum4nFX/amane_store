@@ -258,7 +258,7 @@ public class DashboardContent extends JPanel {
         JLabel iconLabel = new JLabel(icon);
         iconLabel.setForeground(CYAN);
         iconLabel.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        iconLabel.setBounds(28, 20, 130, 30);
+        iconLabel.setBounds(28, 20, w - 56, 30);
 
         JLabel titleLabel = new JLabel(title);
         titleLabel.setForeground(MUTED);
