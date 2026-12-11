@@ -83,11 +83,29 @@ public class kelola_game extends javax.swing.JFrame {
         
         
         
+        // =====================================
+        // 7. TOMBOL PENGATURAN
+        // =====================================
         jButtonPengaturan.setContentAreaFilled(false);
         jButtonPengaturan.setBorderPainted(false);
         jButtonPengaturan.setFocusPainted(false);
-        getContentPane().add(jButtonPengaturan, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 440, 250, 70));
-        component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_kelolagame/kelola_game_admin.png");
+
+        // Terapkan panel responsif terlebih dahulu
+        component.ResponsiveImagePanel background
+                = component.ResponsifikasiHelper.terapkan(
+                        this,
+                        jLabel1,
+                        "/image_kelolagame/kelola_game_admin.png"
+                );
+
+        // Tambahkan tombol Pengaturan langsung ke panel responsif
+        background.addResponsive(
+                jButtonPengaturan,
+                30, 440, 250, 70
+        );
+
+        background.revalidate();
+        background.repaint();
     }
 
     // =====================================

@@ -18,6 +18,7 @@ import view_admin.transaksi;
 import view_admin.laporan;
 
 import view_admin.pengaturan;
+import view.login_customer;
 
 public class page {
 
@@ -35,7 +36,14 @@ public class page {
     private final dashboard da = new dashboard();
     private final kelola_game kg = new kelola_game();
     private final transaksi tr = new transaksi();
-
+    
+    
+    
+    private final login_customer lc = new login_customer();
+    private final LoginCustomerController loginCustomerController = new LoginCustomerController(lc);
+    
+    
+    
     // ==========================================
     // CONTROLLER
     // ==========================================
@@ -70,7 +78,20 @@ public class page {
         fp.get_btn_login().addActionListener(
                 new login_btn_listener()
         );
-
+        
+        
+        
+        // ======================================
+        // FRONT PAGE -> LOGIN CUSTOMER
+        // ======================================
+        fp.get_btn_loginCustomer().addActionListener(e -> {
+            fp.setVisible(false);
+            lc.setVisible(true);
+            lc.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        });
+        
+        
+        
         // ======================================
         // LOGIN -> DASHBOARD
         // ======================================
@@ -147,8 +168,38 @@ public class page {
         lp.KGget_topup_btn().addActionListener(e -> tampilkanKelolaGame());
         lp.getTransaksiButton().addActionListener(e -> tampilkanTransaksi());
         lp.getLogoutButton().addActionListener(e -> proses_logout());
+        
+        
+        
+        // ======================================
+        // NAVIGASI KE/DARI PENGATURAN
+        // ======================================
+        // PENTING: baris-baris ini didaftarkan SEKALI di sini, di constructor.
+        // Jangan dipindah ke dalam sembunyikanSemuaHalaman() atau method
+        // navigasi lain yang dipanggil berulang -- addActionListener yang
+        // dipanggil berkali-kali akan membuat listener dobel, bertumpuk
+        // setiap kali method itu dipanggil.
+        da.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
+        kg.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
+        tr.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
+        lp.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
+        pg.getDashboardButton().addActionListener(e -> tampilkanDashboard());
+        pg.KGget_topup_btn().addActionListener(e -> tampilkanKelolaGame());
+        pg.getTransaksiButton().addActionListener(e -> tampilkanTransaksi());
+        pg.getLaporanButton().addActionListener(e -> tampilkanLaporan());
+        pg.getLogoutButton().addActionListener(e -> proses_logout());
+        
+        
+        
+        lg.setVisible(false);
+        da.setVisible(false);
+        kg.setVisible(false);
+        tr.setVisible(false);
+        lc.setVisible(false);   // tambahkan ini
     }
-
+    
+    
+    
     // ==========================================
     // NAVIGATION
     // ==========================================
@@ -165,12 +216,6 @@ public class page {
         
         lp.setVisible(false);
         pg.setVisible(false);
-        da.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
-        pg.getDashboardButton().addActionListener(e -> tampilkanDashboard());
-        pg.KGget_topup_btn().addActionListener(e -> tampilkanKelolaGame());
-        pg.getTransaksiButton().addActionListener(e -> tampilkanTransaksi());
-        pg.getLaporanButton().addActionListener(e -> tampilkanLaporan());
-        pg.getLogoutButton().addActionListener(e -> proses_logout());
     }
 
     private void tampilkanDashboard() {
@@ -350,11 +395,5 @@ public class page {
         sembunyikanSemuaHalaman();
         pg.setVisible(true);
         pg.setExtendedState(JFrame.MAXIMIZED_BOTH);
-        
-        
-        
-        kg.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
-        tr.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
-        lp.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
     }
 }

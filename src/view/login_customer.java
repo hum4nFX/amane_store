@@ -280,8 +280,7 @@ public class login_customer extends javax.swing.JFrame {
             }
         });
     }
-
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPasswordField field_password;
     private javax.swing.JTextField field_username;
