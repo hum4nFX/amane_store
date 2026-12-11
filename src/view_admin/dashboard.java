@@ -79,7 +79,12 @@ public class dashboard extends javax.swing.JFrame {
     public javax.swing.JButton getLaporanButton() {
         return jButtonLaporan;
     }
-
+    public javax.swing.JButton getPengaturanButton() {
+        return jButtonPengaturan;
+    }
+    
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -93,6 +98,7 @@ public class dashboard extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         jButtonTransaksi = new javax.swing.JButton();
         jButtonLaporan = new javax.swing.JButton();
+        jButtonPengaturan = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -128,6 +134,16 @@ public class dashboard extends javax.swing.JFrame {
         jButtonLaporan.setContentAreaFilled(false);
         getContentPane().add(jButtonLaporan, new org.netbeans.lib.awtextra.AbsoluteConstraints(29, 357, 250, 70));
 
+        jButtonPengaturan.setBorder(null);
+        jButtonPengaturan.setBorderPainted(false);
+        jButtonPengaturan.setContentAreaFilled(false);
+        jButtonPengaturan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonPengaturanActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jButtonPengaturan, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 440, 250, 70));
+
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image_dashboard/dashboard_admin.png"))); // NOI18N
         jLabel1.setToolTipText("");
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 1010));
@@ -143,6 +159,10 @@ public class dashboard extends javax.swing.JFrame {
         // TODO add your handling code here:
 
     }//GEN-LAST:event_jButtonLogoutActionPerformed
+
+    private void jButtonPengaturanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPengaturanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonPengaturanActionPerformed
 
     /**
      * @param args the command line arguments
@@ -174,6 +194,7 @@ public class dashboard extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButtonLaporan;
     private javax.swing.JButton jButtonLogout;
+    private javax.swing.JButton jButtonPengaturan;
     private javax.swing.JButton jButtonTransaksi;
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables

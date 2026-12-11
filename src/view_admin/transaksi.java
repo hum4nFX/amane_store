@@ -29,12 +29,17 @@ public class transaksi extends javax.swing.JFrame {
         
         
         
+        jButtonPengaturan.setContentAreaFilled(false);
+        jButtonPengaturan.setBorderPainted(false);
+        jButtonPengaturan.setFocusPainted(false);
+        getContentPane().add(jButtonPengaturan, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 440, 250, 70));
         background = component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_transaksi/transaksi_admin.png");
     }
     
     
     
     private component.ResponsiveImagePanel background;
+    private final javax.swing.JButton jButtonPengaturan = new javax.swing.JButton();
     
     
     
@@ -52,6 +57,9 @@ public class transaksi extends javax.swing.JFrame {
     }
     public javax.swing.JButton getLaporanButton() {
         return jButtonLaporan;
+    }
+    public javax.swing.JButton getPengaturanButton() {
+        return jButtonPengaturan;
     }
     
     

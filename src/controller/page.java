@@ -15,6 +15,9 @@ import view.login;
 import view_admin.dashboard;
 import view_admin.kelola_game;
 import view_admin.transaksi;
+import view_admin.laporan;
+
+import view_admin.pengaturan;
 
 public class page {
 
@@ -36,12 +39,17 @@ public class page {
     // ==========================================
     // CONTROLLER
     // ==========================================
-    private final BarangController barangController
-            = new BarangController(kg.DSget_topup_panel());
+    private final BarangController barangController = new BarangController(kg.DSget_topup_panel());
 
-    private final TransaksiController transaksiController
-            = new TransaksiController(tr);
-
+    private final TransaksiController transaksiController = new TransaksiController(tr);
+    
+    
+    
+    private final laporan lp = new laporan();
+    private final pengaturan pg = new pengaturan();
+    
+    
+    
     // ==========================================
     // CONSTRUCTOR
     // ==========================================
@@ -126,6 +134,19 @@ public class page {
         tr.getLogoutButton().addActionListener(e -> {
             proses_logout();
         });
+        
+        
+        
+        lp.setVisible(false);
+        
+        da.getLaporanButton().addActionListener(e -> tampilkanLaporan());
+        kg.getLaporanButton().addActionListener(e -> tampilkanLaporan());
+        tr.getLaporanButton().addActionListener(e -> tampilkanLaporan());
+        
+        lp.getDashboardButton().addActionListener(e -> tampilkanDashboard());
+        lp.KGget_topup_btn().addActionListener(e -> tampilkanKelolaGame());
+        lp.getTransaksiButton().addActionListener(e -> tampilkanTransaksi());
+        lp.getLogoutButton().addActionListener(e -> proses_logout());
     }
 
     // ==========================================
@@ -139,6 +160,17 @@ public class page {
         da.setVisible(false);
         kg.setVisible(false);
         tr.setVisible(false);
+        
+        
+        
+        lp.setVisible(false);
+        pg.setVisible(false);
+        da.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
+        pg.getDashboardButton().addActionListener(e -> tampilkanDashboard());
+        pg.KGget_topup_btn().addActionListener(e -> tampilkanKelolaGame());
+        pg.getTransaksiButton().addActionListener(e -> tampilkanTransaksi());
+        pg.getLaporanButton().addActionListener(e -> tampilkanLaporan());
+        pg.getLogoutButton().addActionListener(e -> proses_logout());
     }
 
     private void tampilkanDashboard() {
@@ -302,5 +334,27 @@ public class page {
         // Kembali ke halaman login
         lg.setVisible(true);
         lg.setExtendedState(JFrame.MAXIMIZED_BOTH);
+    }
+    
+    
+    
+    private void tampilkanLaporan() {
+        sembunyikanSemuaHalaman();
+        lp.setVisible(true);
+        lp.setExtendedState(JFrame.MAXIMIZED_BOTH);
+    }
+    
+    
+    
+    private void tampilkanPengaturan() {
+        sembunyikanSemuaHalaman();
+        pg.setVisible(true);
+        pg.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        
+        
+        
+        kg.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
+        tr.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
+        lp.getPengaturanButton().addActionListener(e -> tampilkanPengaturan());
     }
 }

@@ -28,23 +28,29 @@ public class laporan extends javax.swing.JFrame {
         
         
         
+        jButtonPengaturan.setContentAreaFilled(false);
+        jButtonPengaturan.setBorderPainted(false);
+        jButtonPengaturan.setFocusPainted(false);
+        getContentPane().add(jButtonPengaturan, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 440, 250, 70));
         component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_laporan/laporan_admin.png");
     }
-
+    
+    
+    
     public javax.swing.JButton KGget_topup_btn() {
         return jButton1;
     }
-
     public javax.swing.JButton getLogoutButton() {
         return jButtonLogout;
     }
-
     public javax.swing.JButton getTransaksiButton() {
         return jButtonTransaksi;
     }
-
     public javax.swing.JButton getDashboardButton() {
         return jDashboardButton;
+    }
+    public javax.swing.JButton getPengaturanButton() {
+        return jButtonPengaturan;
     }
 
     /**
@@ -177,5 +183,12 @@ public class laporan extends javax.swing.JFrame {
     private javax.swing.JButton jDashboardButton;
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
+
+    
+    
+    private final javax.swing.JButton jButtonPengaturan = new javax.swing.JButton();
+
+
+
 
 }

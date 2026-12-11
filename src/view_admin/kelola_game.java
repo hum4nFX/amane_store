@@ -18,6 +18,7 @@ public class kelola_game extends javax.swing.JFrame {
 
     private TopUpPanel topUpPanel;
     private JPanel toolbarPanel;
+    private final javax.swing.JButton jButtonPengaturan = new javax.swing.JButton();
 
     public TopUpPanel DSget_topup_panel() {
         return topUpPanel;
@@ -82,6 +83,10 @@ public class kelola_game extends javax.swing.JFrame {
         
         
         
+        jButtonPengaturan.setContentAreaFilled(false);
+        jButtonPengaturan.setBorderPainted(false);
+        jButtonPengaturan.setFocusPainted(false);
+        getContentPane().add(jButtonPengaturan, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 440, 250, 70));
         component.ResponsifikasiHelper.terapkan(this, jLabel1, "/image_kelolagame/kelola_game_admin.png");
     }
 
@@ -180,17 +185,17 @@ public class kelola_game extends javax.swing.JFrame {
     public javax.swing.JButton getDashboardButton() {
         return jDashboardButton;
     }
-
     public javax.swing.JButton getLogoutButton() {
         return jButtonLogout;
     }
-
     public javax.swing.JButton getTransaksiButton() {
         return jButtonTransaksi;
     }
-
     public javax.swing.JButton getLaporanButton() {
         return jButtonLaporan;
+    }
+    public javax.swing.JButton getPengaturanButton() {
+        return jButtonPengaturan;
     }
 
     @SuppressWarnings("unchecked")
@@ -209,7 +214,9 @@ public class kelola_game extends javax.swing.JFrame {
             }
         });
     }
-
+    
+    
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonLaporan;
     private javax.swing.JButton jButtonLogout;
